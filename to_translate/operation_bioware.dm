@@ -43,75 +43,78 @@
 		SSblackbox.record_feedback("tally", "bioware", 1, status_effect_gained)
 
 /datum/surgery_operation/limb/bioware/vein_threading
-	name = "thread veins"
-	rnd_name = "Symvasculodesis (Vein Threading)" // "together vessel fusion"
-	desc = "Weave a patient's veins into a reinforced mesh, reducing blood loss from injuries."
+	name = "переплетение вен"
+	name_indefinite = "переплетение вен"
+	rnd_name = "Симваскулодезис (переплетение вен)" // "together vessel fusion"
+	desc = "Переплести вены пациента в армированную сетку, уменьшив кровопотерю от ранений."
 	status_effect_gained = /datum/status_effect/bioware/heart/threaded_veins
 
 /datum/surgery_operation/limb/bioware/vein_threading/on_preop(obj/item/bodypart/limb, mob/living/surgeon, tool)
 	display_results(
 		surgeon,
 		limb.owner,
-		span_notice("You start weaving [limb.owner]'s blood vessels."),
-		span_notice("[surgeon] starts weaving [limb.owner]'s blood vessels."),
-		span_notice("[surgeon] starts manipulating [limb.owner]'s blood vessels."),
+		span_notice("Вы начинаете переплетать вены [limb.owner]."),
+		span_notice("[surgeon] начинает переплетать вены [limb.owner]."),
+		span_notice("[surgeon] начинает манипулировать с кровеносными сосудами [limb.owner]."),
 	)
-	display_pain(limb.owner, "Your entire body burns in agony!")
+	display_pain(limb.owner, "Все ваше тело горит от агонии!")
 
 /datum/surgery_operation/limb/bioware/vein_threading/on_success(obj/item/bodypart/limb, mob/living/surgeon, tool, list/operation_args)
 	. = ..()
 	display_results(
 		surgeon,
 		limb.owner,
-		span_notice("You weave [limb.owner]'s blood vessels into a resistant mesh!"),
-		span_notice("[surgeon] weaves [limb.owner]'s blood vessels into a resistant mesh!"),
-		span_notice("[surgeon] finishes manipulating [limb.owner]'s blood vessels."),
+		span_notice("Вы переплетаете вены [limb.owner] в устойчивую сетку!"),
+		span_notice("[surgeon] переплетает вены [limb.owner] в устойчивую сетку!"),
+		span_notice("[surgeon] заканчивает манипуляции с кровеносными сосудами [limb.owner]."),
 	)
-	display_pain(limb.owner, "You can feel your blood pumping through reinforced veins!")
+	display_pain(limb.owner, "Вы чувствуете, как ваша кровь перекачивается через укрепленные вены!")
 
 /datum/surgery_operation/limb/bioware/vein_threading/mechanic
-	rnd_name = "Hydraulics Routing Optimization (Threaded Veins)"
-	desc = "Optimize the routing of a robotic patient's hydraulic system, reducing fluid loss from leaks."
+	rnd_name = "Оптимизация гидравлической системы (переплетение вен)"
+	desc = "Оптимизировать маршрутизацию гидравлической системы роботизированного пациента, уменьшив утечку жидкости."
 	required_bodytype = BODYTYPE_ROBOTIC
 	operation_flags = parent_type::operation_flags | OPERATION_MECHANIC
 
 /datum/surgery_operation/limb/bioware/muscled_veins
-	name = "muscled veins"
-	rnd_name = "Myovasculoplasty (Muscled Veins)" // "muscle vessel reshaping"
-	desc = "Add a muscled membrane to a patient's veins, allowing them to pump blood without a heart."
+	name = "мышечные вены"
+	name_indefinite = "мышечные вены"
+	rnd_name = "Миоваскулопластика (мышечные вены)" // "muscle vessel reshaping"
+	desc = "Добавить мышечную мембрану к венам пациента, позволяя им перекачивать кровь без сердца."
 	status_effect_gained = /datum/status_effect/bioware/heart/muscled_veins
 
 /datum/surgery_operation/limb/bioware/muscled_veins/on_preop(obj/item/bodypart/limb, mob/living/surgeon, tool)
 	display_results(
 		surgeon,
 		limb.owner,
-		span_notice("You start wrapping muscles around [limb.owner]'s blood vessels."),
-		span_notice("[surgeon] starts wrapping muscles around [limb.owner]'s blood vessels."),
-		span_notice("[surgeon] starts manipulating [limb.owner]'s blood vessels."),
+		span_notice("Вы начинаете обматывать мышцы вокруг кровеносных сосудов [limb.owner]."),
+		span_notice("[surgeon] начинает обматывать мышцы вокруг кровеносных сосудов [limb.owner]."),
+		span_notice("[surgeon] начинает манипулировать с кровеносными сосудами [limb.owner]."),
 	)
-	display_pain(limb.owner, "Your entire body burns in agony!")
+	display_pain(limb.owner, "Все ваше тело горит от агонии!")
 
 /datum/surgery_operation/limb/bioware/muscled_veins/on_success(obj/item/bodypart/limb, mob/living/surgeon, tool, list/operation_args)
 	. = ..()
 	display_results(
 		surgeon,
 		limb.owner,
-		span_notice("You reshape [limb.owner]'s blood vessels, adding a muscled membrane!"),
-		span_notice("[surgeon] reshapes [limb.owner]'s blood vessels, adding a muscled membrane!"),
-		span_notice("[surgeon] finishes manipulating [limb.owner]'s blood vessels."),
+		span_notice("Вы изменяете форму кровеносных сосудов [limb.owner], добавляя мышечную мембрану!"),
+		span_notice("[surgeon] изменяет форму кровеносных сосудов [limb.owner], добавляя мышечную мембрану!"),
+		span_notice("[surgeon] заканчивает манипуляции с кровеносными сосудами [limb.owner]."),
 	)
-	display_pain(limb.owner, "You can feel your heartbeat's powerful pulses ripple through your body!")
+	display_pain(limb.owner, "Вы чувствуете мощные пульсации сердцебиения, распространяющиеся по всему вашему телу!")
 
 /datum/surgery_operation/limb/bioware/muscled_veins/mechanic
-	rnd_name = "Hydraulics Redundancy Subroutine (Muscled Veins)"
-	desc = "Add redundancies to a robotic patient's hydraulic system, allowing it to pump fluids without an engine or pump."
+	rnd_name = "Подпрограмма гидравлических резервов (мышечные вены)"
+	desc = "Добавить резервные копии в гидравлическую систему роботизированного пациента, позволяя ей перекачивать жидкости без двигателя или насоса."
 	required_bodytype = BODYTYPE_ROBOTIC
 	operation_flags = parent_type::operation_flags | OPERATION_MECHANIC
 
 /datum/surgery_operation/limb/bioware/nerve_splicing
-	name = "splice nerves"
-	rnd_name = "Symneurodesis (Spliced Nerves)" // "together nerve fusion"
-	desc = "Splice a patient's nerves together to make them more resistant to stuns."
+	name = "соединение нервов"
+	name_indefinite = "соединение нервов"
+	rnd_name = "Симнейродезис (соединение нервов)" // "together nerve fusion"
+	desc = "Соединить нервы пациента вместе, чтобы сделать их более устойчивыми к оглушению."
 	time = 15.5 SECONDS
 	status_effect_gained = /datum/status_effect/bioware/nerves/spliced
 
