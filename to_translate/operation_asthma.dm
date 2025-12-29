@@ -1,9 +1,10 @@
 /datum/surgery_operation/organ/asthmatic_bypass
-	name = "force open windpipe"
+	name = "расширить трахею"
+	name_indefinite = "расширить трахею"
 	// google says the *actual* operation used to relieve asthma is called bronchial thermoplasty but this operation doesn't resemble that at all
 	// local doctors suggested "bronchial dilatation" instead
-	rnd_name = "Bronchial Dilatation (Asthmatic Bypass)"
-	desc = "Forcibly expand a patient's windpipe, relieving asthma symptoms."
+	rnd_name = "Бронхиальная дилатация (астматический байпас)"
+	desc = "Принудительно расширить трахею пациента, облегчив симптомы астмы."
 	operation_flags = OPERATION_PRIORITY_NEXT_STEP
 	implements = list(
 		TOOL_RETRACTOR = 1.25,
@@ -18,7 +19,7 @@
 	var/inflammation_reduction = 75
 
 /datum/surgery_operation/organ/asthmatic_bypass/all_required_strings()
-	return list("the patient must be asthmatic") + ..()
+	return list("пациент должен быть астматиком") + ..()
 
 /datum/surgery_operation/organ/asthmatic_bypass/state_check(obj/item/organ/organ)
 	if(!organ.owner.has_quirk(/datum/quirk/item_quirk/asthma))
@@ -29,11 +30,11 @@
 	display_results(
 		surgeon,
 		organ.owner,
-		span_notice("You begin to stretch [organ.owner]'s windpipe, trying your best to avoid nearby blood vessels..."),
-		span_notice("[surgeon] begins to stretch [organ.owner]'s windpipe, taking care to avoid any nearby blood vessels."),
-		span_notice("[surgeon] begins to stretch [organ.owner]'s windpipe."),
+		span_notice("Вы начинаете растягивать трахею [organ.owner], стараясь избегать близлежащие кровеносные сосуды..."),
+		span_notice("[surgeon] начинает растягивать трахею [organ.owner], тщательно избегая близлежащие кровеносные сосуды."),
+		span_notice("[surgeon] начинает растягивать трахею [organ.owner]."),
 	)
-	display_pain(organ.owner, "You feel an agonizing stretching sensation in your neck!")
+	display_pain(organ.owner, "Вы чувствуете мучительное ощущение растяжения в шее!")
 
 /datum/surgery_operation/organ/asthmatic_bypass/on_success(obj/item/organ/lungs/organ, mob/living/surgeon, obj/item/tool, list/operation_args)
 	var/datum/quirk/item_quirk/asthma/asthma = organ.owner.get_quirk(/datum/quirk/item_quirk/asthma)
@@ -45,9 +46,9 @@
 	display_results(
 		surgeon,
 		organ.owner,
-		span_notice("You stretch [organ.owner]'s windpipe with [tool], managing to avoid the nearby blood vessels."),
-		span_notice("[surgeon] succeeds at stretching [organ.owner]'s windpipe with [tool], avoiding the nearby blood vessels."),
-		span_notice("[surgeon] finishes stretching [organ.owner]'s windpipe.")
+		span_notice("Вы растягиваете трахею [organ.owner] с помощью [tool], умудряясь избежать близлежащие кровеносные сосуды."),
+		span_notice("[surgeon] успешно растягивает трахею [organ.owner] с помощью [tool], избегая близлежащие кровеносные сосуды."),
+		span_notice("[surgeon] заканчивает растягивание трахеи [organ.owner].")
 	)
 
 /datum/surgery_operation/organ/asthmatic_bypass/on_failure(obj/item/organ/lungs/organ, mob/living/surgeon, obj/item/tool, list/operation_args)
@@ -60,9 +61,9 @@
 	display_results(
 		surgeon,
 		organ.owner,
-		span_warning("You stretch [organ.owner]'s windpipe with [tool], but accidentally clip a few arteries!"),
-		span_warning("[surgeon] succeeds at stretching [organ.owner]'s windpipe with [tool], but accidentally clips a few arteries!"),
-		span_warning("[surgeon] finishes stretching [organ.owner]'s windpipe, but screws up!"),
+		span_warning("Вы растягиваете трахею [organ.owner] с помощью [tool], но случайно задеваете несколько артерий!"),
+		span_warning("[surgeon] успешно растягивает трахею [organ.owner] с помощью [tool], но случайно задевает несколько артерий!"),
+		span_warning("[surgeon] заканчивает растягивание трахеи [organ.owner], но ошибается!"),
 	)
 
 	organ.owner.losebreath++

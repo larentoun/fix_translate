@@ -1,7 +1,8 @@
 /datum/surgery_operation/limb/autopsy
-	name = "autopsy"
-	rnd_name = "Androtomy (Dissection and Autopsy)"
-	desc = "Perform a detailed analysis of a deceased patient's body."
+	name = "вскрытие"
+	name_indefinite = "вскрытие"
+	rnd_name = "Андротомия (диссекция и вскрытие)"
+	desc = "Провести детальный анализ тела умершего пациента."
 	implements = list(/obj/item/autopsy_scanner = 1)
 	time = 10 SECONDS
 	success_sound = 'sound/machines/printer.ogg'
@@ -14,10 +15,10 @@
 
 /datum/surgery_operation/limb/autopsy/all_required_strings()
 	. = list()
-	. += "operate on chest (target chest)"
+	. += "оперировать на груди (цель - грудь)"
 	. += ..()
-	. += "the patient must be deceased"
-	. += "the patient must not have been autopsied prior"
+	. += "пациент должен быть мертв"
+	. += "пациент не должен был ранее пройти вскрытие"
 
 /datum/surgery_operation/limb/autopsy/state_check(obj/item/bodypart/limb)
 	if(limb.body_zone != BODY_ZONE_CHEST)
@@ -32,9 +33,9 @@
 	display_results(
 		surgeon,
 		limb.owner,
-		span_notice("You begin performing an autopsy on [limb.owner]..."),
-		span_notice("[surgeon] uses [tool] to perform an autopsy on [limb.owner]."),
-		span_notice("[surgeon] uses [tool] on [limb.owner]'s chest."),
+		span_notice("Вы начинаете проводить вскрытие [limb.owner]..."),
+		span_notice("[surgeon] использует [tool] для проведения вскрытия [limb.owner]."),
+		span_notice("[surgeon] использует [tool] на груди [limb.owner]."),
 	)
 
 /datum/surgery_operation/limb/autopsy/on_success(obj/item/bodypart/limb, mob/living/surgeon, obj/item/autopsy_scanner/tool, list/operation_args)
@@ -49,8 +50,9 @@
 	return ..()
 
 /datum/surgery_operation/limb/autopsy/mechanic
-	name = "system failure analysis"
-	rnd_name = "System Failure Analysis (Dissection and Autopsy)"
-	desc = "Perform a detailed analysis of a robotic patient's deactivated systems."
+	name = "анализ отказа систем"
+	name_indefinite = "анализ отказа систем"
+	rnd_name = "Анализ отказа систем (диссекция и вскрытие)"
+	desc = "Провести детальный анализ деактивированных систем роботизированного пациента."
 	required_bodytype = BODYTYPE_ROBOTIC
 	operation_flags = parent_type::operation_flags | OPERATION_MECHANIC
